@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Aporte — Lucas & Graziella</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #1E2761;
+  --navy-d:  #141B4A;
+  --navy-l:  #2A3580;
+  --gold:    #C9A84C;
+  --gold-l:  #E2C77A;
+  --gold-d:  #A07830;
+  --green:   #10B981;
+  --green-d: #065F46;
+  --red:     #EF4444;
+  --blue:    #60A5FA;
+  --purple:  #A78BFA;
+  --bg:      #0A0C1A;
+  --surf:    #0F1220;
+  --surf2:   #141829;
+  --surf3:   #1A1F35;
+  --border:  #1E2340;
+  --border2: #252C48;
+  --text:    #EEF0F8;
+  --muted:   #6B7499;
+  --muted2:  #3D4566;
+  --ice:     #CADCFC;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* PASSWORD SCREEN */
+#password-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.pw-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.pw-box {
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 48px 40px;
+  width: 360px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pw-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.pw-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.pw-box p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.pw-input {
+  width: 100%;
+  background: var(--surf2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 4px;
+  outline: none;
+  margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+
+.pw-input:focus { border-color: var(--gold); }
+
+.pw-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold-d), var(--gold));
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  color: #0A0C1A;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.pw-btn:hover { opacity: 0.9; }
+
+.pw-error {
+  font-size: 12px;
+  color: var(--red);
+  margin-top: 12px;
+  display: none;
+}
+
+/* MAIN CONTENT */
+#main-content { display: none; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up { animation: fadeUp 0.7s ease forwards; }
+.delay-1 { animation-delay: 0.1s; opacity: 0; }
+.delay-2 { animation-delay: 0.2s; opacity: 0; }
+.delay-3 { animation-delay: 0.3s; opacity: 0; }
+.delay-4 { animation-delay: 0.4s; opacity: 0; }
+.delay-5 { animation-delay: 0.5s; opacity: 0; }
+
+/* HERO */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 80px 24px 60px;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -80px; left: 50%; transform: translateX(-50%);
+  width: 900px; height: 500px;
+  background:
+    radial-gradient(ellipse at 25% 60%, rgba(30,39,97,0.6) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 40%, rgba(201,168,76,0.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(16,185,129,0.07) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+  margin: 0 auto 24px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.hero-eyebrow span { color: var(--muted); }
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold-l);
+}
+
+.hero-sub {
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 40px;
+}
+
+/* SUMMARY CARDS */
+.summary-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 64px;
+}
+
+.summary-card {
+  background: var(--surf);
+  padding: 28px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-d), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.summary-card:hover::before { opacity: 1; }
+
+.summary-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.summary-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold-l);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.summary-value.green { color: var(--green); }
+.summary-value.ice   { color: var(--ice); }
+
+.summary-note {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* SECTION */
+section {
+  max-width: 900px;
+  margin: 0 auto 72px;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.section-eyebrow-label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.section-eyebrow-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border2), transparent);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.section-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+/* ALOCACAO VISUAL */
+.alloc-visual {
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.alloc-visual::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-d), transparent);
+}
+
+.alloc-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.alloc-bar-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 100px;
+  align-items: center;
+  gap: 16px;
+}
+
+.alloc-bar-label {
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.alloc-bar-track {
+  height: 6px;
+  background: var(--surf3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.alloc-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar-caixa   { background: linear-gradient(90deg, #1E5C9A, #3B82F6); }
+.bar-acoes   { background: linear-gradient(90deg, #065F46, #10B981); }
+.bar-fiis    { background: linear-gradient(90deg, #7C3AED, #A78BFA); }
+.bar-inter   { background: linear-gradient(90deg, #A07830, #C9A84C); }
+.bar-carro   { background: linear-gradient(90deg, #9A3412, #F97316); }
+
+.alloc-bar-pct {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ASSET TABLES */
+.asset-group {
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.asset-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.asset-group-header:hover { background: var(--surf2); }
+
+.asset-group-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.asset-group-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.icon-caixa   { background: rgba(59,130,246,0.15); }
+.icon-acoes   { background: rgba(16,185,129,0.15); }
+.icon-fiis    { background: rgba(167,139,250,0.15); }
+.icon-inter   { background: rgba(201,168,76,0.15); }
+.icon-carro   { background: rgba(249,115,22,0.15); }
+
+.asset-group-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.asset-group-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.asset-group-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.asset-group-total {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold-l);
+}
+
+.asset-group-chevron {
+  color: var(--muted);
+  font-size: 12px;
+  transition: transform 0.3s;
+}
+
+.asset-group.open .asset-group-chevron { transform: rotate(180deg); }
+
+.asset-group-body {
+  display: none;
+  padding: 0;
+}
+
+.asset-group.open .asset-group-body { display: block; }
+
+/* ASSET TABLE */
+.asset-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.asset-table th {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 24px;
+  text-align: left;
+  background: var(--surf2);
+  border-bottom: 1px solid var(--border);
+  font-weight: 500;
+}
+
+.asset-table th.right { text-align: right; }
+
+.asset-table td {
+  padding: 16px 24px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.asset-table tr:last-child td { border-bottom: none; }
+
+.asset-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.ticker-badge {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--surf3);
+  color: var(--ice);
+  letter-spacing: 0.5px;
+  margin-right: 4px;
+}
+
+.asset-name {
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.asset-type {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.aporte-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pct-badge {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(201,168,76,0.12);
+  color: var(--gold);
+  text-align: right;
+}
+
+.price-info {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.price-ok {
+  font-size: 10px;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.onde-tag {
+  font-size: 10px;
+  color: var(--muted);
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--surf3);
+  display: inline-block;
+}
+
+.obs-row td {
+  background: rgba(201,168,76,0.04);
+  border-left: 2px solid var(--gold-d);
+}
+
+.obs-text {
+  font-size: 11px;
+  color: var(--gold-l);
+  line-height: 1.6;
+}
+
+/* NOTA BLOCK */
+.note-block {
+  background: rgba(201,168,76,0.06);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--gold-l);
+  line-height: 1.7;
+}
+
+.note-block strong { color: var(--gold); }
+
+/* ALLOCATION PIE CHART VISUAL */
+.pie-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.pie-card {
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pie-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2), transparent);
+}
+
+.pie-card-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pie-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pie-legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pie-legend-name {
+  flex: 1;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pie-legend-pct {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 24px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.footer-text {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.footer-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold-d);
+  margin: 16px auto;
+}
+
+/* DIVIDER */
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--gold-d);
+  margin: 0 auto 32px;
+}
+
+/* TOTAL FINAL */
+.total-final {
+  background: var(--surf);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.total-final::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.total-final-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.total-final-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--gold-l);
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .pie-section { grid-template-columns: 1fr; }
+  .alloc-bar-row { grid-template-columns: 120px 1fr 80px; }
+  .asset-table th:nth-child(3),
+  .asset-table td:nth-child(3) { display: none; }
+  .asset-group-right { gap: 12px; }
+  .asset-group-total { font-size: 16px; }
+  .pw-box { width: calc(100% - 48px); padding: 36px 24px; }
+  .summary-bar { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="password-screen">
+  <div class="pw-logo">Grão | Grupo Primo</div>
+  <div class="pw-box">
+    <h2>Área Restrita</h2>
+    <p>Este documento contém informações financeiras confidenciais de Lucas & Graziella.<br>Insira a senha para acessar.</p>
+    <input type="password" id="pw-input" class="pw-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPw()">
+    <button class="pw-btn" onclick="checkPw()">ACESSAR</button>
+    <div class="pw-error" id="pw-error">Senha incorreta. Tente novamente.</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main-content">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-line fade-up delay-1"></div>
+    <div class="hero-eyebrow fade-up delay-2">
+      Grão | Grupo Primo <span>·</span> Plano de Aporte <span>·</span> Junho 2026
+    </div>
+    <h1 class="fade-up delay-3">
+      Lucas &amp; <em>Graziella</em>
+    </h1>
+    <p class="hero-sub fade-up delay-4">Instrução de Aporte — Carteira Moderada · Valorização</p>
+  </div>
+
+  <!-- SUMMARY BAR -->
+  <div class="summary-bar fade-up delay-5">
+    <div class="summary-card">
+      <div class="summary-label">Aporte Total</div>
+      <div class="summary-value">R$ 62.000</div>
+      <div class="summary-note">100% alocado</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Patrimônio Atual</div>
+      <div class="summary-value ice">R$ 334.229</div>
+      <div class="summary-note">Carteira de investimentos</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Patrimônio Pós-Aporte</div>
+      <div class="summary-value green">R$ 394.108</div>
+      <div class="summary-note">Estimativa projetada</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Perfil de Risco</div>
+      <div class="summary-value" style="font-size:18px; color:var(--ice);">Moderado</div>
+      <div class="summary-note">Estratégia Valorização</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Data de Referência</div>
+      <div class="summary-value" style="font-size:16px; color:var(--muted);">Jun / 2026</div>
+      <div class="summary-note">Executar em até 5 dias úteis</div>
+    </div>
+  </div>
+
+  <!-- COMO LER ESTE DOCUMENTO -->
+  <section>
+    <div class="section-eyebrow fade-up delay-1">
+      <div class="section-eyebrow-label">Orientações</div>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title fade-up delay-2">Como usar este plano</h2>
+    <p class="section-desc fade-up delay-3">
+      Este documento detalha exatamente onde e quanto aportar com os <strong style="color:var(--gold-l)">R$ 62.000,00</strong> disponíveis. 
+      Cada seção representa uma classe de ativo da carteira estrutural. Basta seguir as instruções ativo a ativo, 
+      respeitando os preços máximos indicados. Em caso de dúvida, entre em contato antes de executar.
+    </p>
+
+    <!-- ALOCAÇÃO VISUAL -->
+    <div class="alloc-visual fade-up delay-4">
+      <div style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:24px;">Distribuição do Aporte</div>
+      <div class="alloc-bars">
+        <div class="alloc-bar-row">
+          <div class="alloc-bar-label">🌍 Ativos Internacionais</div>
+          <div class="alloc-bar-track"><div class="alloc-bar-fill bar-inter" style="width:55.2%"></div></div>
+          <div class="alloc-bar-pct">R$ 34.232 · 55,2%</div>
+        </div>
+        <div class="alloc-bar-row">
+          <div class="alloc-bar-label">📈 Ações e Negócios</div>
+          <div class="alloc-bar-track"><div class="alloc-bar-fill bar-acoes" style="width:22.6%"></div></div>
+          <div class="alloc-bar-pct">R$ 14.017 · 22,6%</div>
+        </div>
+        <div class="alloc-bar-row">
+          <div class="alloc-bar-label">🏢 Real Estate (FIIs)</div>
+          <div class="alloc-bar-track"><div class="alloc-bar-fill bar-fiis" style="width:17.1%"></div></div>
+          <div class="alloc-bar-pct">R$ 10.581 · 17,1%</div>
+        </div>
+        <div class="alloc-bar-row">
+          <div class="alloc-bar-label">💰 Caixa (Renda Fixa)</div>
+          <div class="alloc-bar-track"><div class="alloc-bar-fill bar-caixa" style="width:1.7%"></div></div>
+          <div class="alloc-bar-pct">R$ 1.047 · 1,7%</div>
+        </div>
+        <div class="alloc-bar-row">
+          <div class="alloc-bar-label">🚗 Projeto Troca do Carro</div>
+          <div class="alloc-bar-track"><div class="alloc-bar-fill bar-carro" style="width:3.4%"></div></div>
+          <div class="alloc-bar-pct">R$ 2.121 · 3,4%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARATIVO ANTES/DEPOIS -->
+    <div class="pie-section fade-up delay-5">
+      <div class="pie-card">
+        <div class="pie-card-label">Alocação Atual</div>
+        <div class="pie-legend">
+          <div class="pie-legend-item">
+            <div class="pie-legend-dot" style="background:#3B82F6"></div>
+            <div class="pie-legend-name">Caixa (Renda Fixa)</div>
+            <div class="pie-legend-pct">70,44%</div>
+          </div>
+          <div class="pie-legend-item">
+            <div class="pie-legend-dot" style="background:#A78BFA"></div>
+            <div class="pie-legend-name">Real Estate</div>
+            <div class="pie-legend-pct">14,52%</div>
+          </div>
+          <div class="pie-legend-item">
+            <div class="pie-legend-dot" style="background:#10B981"></div>
+            <div class="pie-legend-name">Ações e Negócios</div>
+            <div class="pie-legend-pct">13,49%</div>
+          </div>
+          <div class="pie-legend-item">
+            <div class="pie-legend-dot" style="background:#C9A84C"></div>
+            <div class="pie-legend-name">Ativos Internacionais</div>
+            <div class="pie-legend-pct">1,55%</div>
+          </div>
+        </div>
+      </div>
+      <div class="pie-card">
+        <div class="pie-card-label">Alocação Pós-Aporte (Meta)</div>
+        <div class="pie-legend">
+          <div class="pie-legend-item">
+            <div class="pie-legend-dot" style="background:#3B82F6"></div>
+            <div class="pie-legend-name">Caixa (Renda Fixa)</div>
+            <div class="pie-legend-pct">60,00%</div>
+          </div>
+          <div class="pie-legend-item">
+            <div class="pie-legend-dot" style="background:#A78BFA"></div>
+            <div class="pie-legend-name">Real Estate</div>
+            <div class="pie-legend-pct">15,00%</div>
+          </div>
+          <div class="pie-legend-item">
+            <div class="pie-legend-dot" style="background:#10B981"></div>
+            <div class="pie-legend-name">Ações e Negócios</div>
+            <div class="pie-legend-pct">15,00%</div>
+          </div>
+          <div class="pie-legend-item">
+            <div class="pie-legend-dot" style="background:#C9A84C"></div>
+            <div class="pie-legend-name">Ativos Internacionais</div>
+            <div class="pie-legend-pct">10,00%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNACIONAIS -->
+  <section>
+    <div class="section-eyebrow fade-up delay-1">
+      <div class="section-eyebrow-label">01 · Prioridade Alta</div>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title fade-up delay-2">🌍 Ativos Internacionais</h2>
+    <p class="section-desc fade-up delay-3">
+      Maior prioridade do aporte. A carteira está com apenas 1,55% em internacionais contra uma meta de 10%. 
+      Este é o maior desequilíbrio estrutural e o aporte resolve isso sem precisar vender nenhum ativo — sem evento tributável.
+    </p>
+
+    <div class="asset-group open fade-up delay-4">
+      <div class="asset-group-header" onclick="toggle(this)">
+        <div class="asset-group-left">
+          <div class="asset-group-icon icon-inter">🌍</div>
+          <div>
+            <div class="asset-group-name">Internacionais — ETFs via B3 + Fundo</div>
+            <div class="asset-group-sub">6 ativos · Exposição global diversificada</div>
+          </div>
+        </div>
+        <div class="asset-group-right">
+          <div class="asset-group-total">R$ 34.232,56</div>
+          <div class="asset-group-chevron">▼</div>
+        </div>
+      </div>
+      <div class="asset-group-body">
+        <table class="asset-table">
+          <thead>
+            <tr>
+              <th>Ativo</th>
+              <th>Tipo</th>
+              <th>Preço Ref.</th>
+              <th class="right">% Cart.</th>
+              <th class="right">Aporte</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="ticker-badge">WRLD11</span>
+                <div class="asset-name">Investo FTSE Global Eq ETF</div>
+                <div class="asset-type">ETF Global · Diversificação ampla</div>
+              </td>
+              <td><span class="onde-tag">Home Broker</span></td>
+              <td><div class="price-info">Preço atual</div><div class="price-ok">✓ Sem teto definido</div></td>
+              <td><span class="pct-badge">8,50%</span></td>
+              <td><div class="aporte-value">R$ 14.626,08</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">USDB11</span>
+                <div class="asset-name">Inv BlBr US Bd ETF FO IV ID IE</div>
+                <div class="asset-type">ETF Renda Fixa EUA · Dólar</div>
+              </td>
+              <td><span class="onde-tag">Home Broker</span></td>
+              <td><div class="price-info">Preço atual</div><div class="price-ok">✓ Sem teto definido</div></td>
+              <td><span class="pct-badge">3,00%</span></td>
+              <td><div class="aporte-value">R$ 5.161,61</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">GOLD11</span>
+                <div class="asset-name">Trend ETF LBMA Ouro FInd IE</div>
+                <div class="asset-type">ETF Ouro · Proteção patrimonial</div>
+              </td>
+              <td><span class="onde-tag">Home Broker</span></td>
+              <td><div class="price-info">Preço atual</div><div class="price-ok">✓ Sem teto definido</div></td>
+              <td><span class="pct-badge">3,00%</span></td>
+              <td><div class="aporte-value">R$ 5.161,61</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">ALUG11</span>
+                <div class="asset-name">Investo ETF MSCI US RE ETF FDI</div>
+                <div class="asset-type">ETF Real Estate EUA · Dólar</div>
+              </td>
+              <td><span class="onde-tag">Home Broker</span></td>
+              <td><div class="price-info">Preço atual</div><div class="price-ok">✓ Sem teto definido</div></td>
+              <td><span class="pct-badge">2,50%</span></td>
+              <td><div class="aporte-value">R$ 4.301,34</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">—</span>
+                <div class="asset-name">MS Global Opportunities</div>
+                <div class="asset-type">Fundo Internacional · Morgan Stanley</div>
+              </td>
+              <td><span class="onde-tag">XP Investimentos</span></td>
+              <td><div class="price-info">Apl. mín. R$ 500</div><div class="price-ok">✓ Disponível na XP</div></td>
+              <td><span class="pct-badge">2,00%</span></td>
+              <td><div class="aporte-value">R$ 3.441,07</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">BNDX11</span>
+                <div class="asset-name">Investo Bloomberg GBL BD ETF</div>
+                <div class="asset-type">ETF Renda Fixa Global · Diversificado</div>
+              </td>
+              <td><span class="onde-tag">Home Broker</span></td>
+              <td><div class="price-info">Preço atual</div><div class="price-ok">✓ Sem teto definido</div></td>
+              <td><span class="pct-badge">1,00%</span></td>
+              <td><div class="aporte-value">R$ 1.540,85</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-block">
+          <strong>⚠️ Importante:</strong> O fundo MS Global Opportunities requer conta ativa na XP Investimentos com aplicação mínima de R$ 500. Confirme o acesso antes de executar. Os ETFs (WRLD11, USDB11, GOLD11, ALUG11, BNDX11) podem ser comprados diretamente via home broker em qualquer corretora.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AÇÕES -->
+  <section>
+    <div class="section-eyebrow fade-up delay-1">
+      <div class="section-eyebrow-label">02 · Prioridade Alta</div>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title fade-up delay-2">📈 Ações e Negócios</h2>
+    <p class="section-desc fade-up delay-3">
+      Todos os ativos estão abaixo do preço máximo de compra definido pela análise dos nossos analistas — 
+      condição favorável para aportar agora. A distribuição segue os pesos recomendados da carteira estrutural.
+    </p>
+
+    <div class="asset-group open fade-up delay-4">
+      <div class="asset-group-header" onclick="toggle(this)">
+        <div class="asset-group-left">
+          <div class="asset-group-icon icon-acoes">📈</div>
+          <div>
+            <div class="asset-group-name">Ações — Carteira Recomendada</div>
+            <div class="asset-group-sub">7 ativos · Todos abaixo do preço máximo</div>
+          </div>
+        </div>
+        <div class="asset-group-right">
+          <div class="asset-group-total">R$ 14.017,69</div>
+          <div class="asset-group-chevron">▼</div>
+        </div>
+      </div>
+      <div class="asset-group-body">
+        <table class="asset-table">
+          <thead>
+            <tr>
+              <th>Ativo</th>
+              <th>DY 12m</th>
+              <th>Preço Máx.</th>
+              <th class="right">% Cart.</th>
+              <th class="right">Aporte</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="ticker-badge">PRIO3</span>
+                <div class="asset-name">PRIO S.A.</div>
+                <div class="asset-type">Petróleo e Gás · Exploração</div>
+              </td>
+              <td><span style="font-size:12px; color:var(--muted)">0,00%</span></td>
+              <td><div class="price-info">R$ 69,24</div><div class="price-ok">✓ Atual: R$ 61,25</div></td>
+              <td><span class="pct-badge">3,50%</span></td>
+              <td><div class="aporte-value">R$ 2.904,76</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">GMAT3</span>
+                <div class="asset-name">Grupo Mateus S.A.</div>
+                <div class="asset-type">Varejo Alimentar · Nordeste</div>
+              </td>
+              <td><span style="font-size:12px; color:var(--muted)">6,01%</span></td>
+              <td><div class="price-info">R$ 6,92</div><div class="price-ok">✓ Atual: R$ 4,09</div></td>
+              <td><span class="pct-badge">2,50%</span></td>
+              <td><div class="aporte-value">R$ 2.074,83</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">WIZC3</span>
+                <div class="asset-name">Wiz Co. Participações</div>
+                <div class="asset-type">Seguros · Distribuição</div>
+              </td>
+              <td><span style="font-size:12px; color:var(--muted)">6,72%</span></td>
+              <td><div class="price-info">R$ 10,50</div><div class="price-ok">✓ Atual: R$ 7,59</div></td>
+              <td><span class="pct-badge">2,00%</span></td>
+              <td><div class="aporte-value">R$ 1.659,86</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">SLCE3</span>
+                <div class="asset-name">SLC Agrícola S.A.</div>
+                <div class="asset-type">Agronegócio · Grãos</div>
+              </td>
+              <td><span style="font-size:12px; color:var(--muted)">7,97%</span></td>
+              <td><div class="price-info">R$ 23,28</div><div class="price-ok">✓ Atual: R$ 14,78</div></td>
+              <td><span class="pct-badge">2,00%</span></td>
+              <td><div class="aporte-value">R$ 1.659,86</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">VAMO3</span>
+                <div class="asset-name">Vamos Locação</div>
+                <div class="asset-type">Locação de Caminhões e Máquinas</div>
+              </td>
+              <td><span style="font-size:12px; color:var(--muted)">4,41%</span></td>
+              <td><div class="price-info">R$ 5,54</div><div class="price-ok">✓ Atual: R$ 2,97</div></td>
+              <td><span class="pct-badge">2,00%</span></td>
+              <td><div class="aporte-value">R$ 1.659,86</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">KEPL3</span>
+                <div class="asset-name">Kepler Weber S.A.</div>
+                <div class="asset-type">Armazenagem · Agronegócio</div>
+              </td>
+              <td><span style="font-size:12px; color:var(--muted)">10,77%</span></td>
+              <td><div class="price-info">R$ 9,55</div><div class="price-ok">✓ Atual: R$ 6,31</div></td>
+              <td><span class="pct-badge">2,00%</span></td>
+              <td><div class="aporte-value">R$ 1.659,86</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">BRBI11</span>
+                <div class="asset-name">BR Partners</div>
+                <div class="asset-type">Banco de Investimentos</div>
+              </td>
+              <td><span style="font-size:12px; color:var(--muted)">9,47%</span></td>
+              <td><div class="price-info">R$ 17,87</div><div class="price-ok">✓ Verificar preço</div></td>
+              <td><span class="pct-badge">1,00%</span></td>
+              <td><div class="aporte-value">R$ 398,66</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-block">
+          <strong>✅ Momento favorável:</strong> Todos os ativos estão negociando abaixo do preço máximo de compra definido pelos analistas — o aporte pode ser executado integralmente agora. <strong>Atenção ao BRBI11:</strong> confirmar o ticker correto na corretora (pode aparecer como BRBI3 ou BRBI11 dependendo da plataforma).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIIs -->
+  <section>
+    <div class="section-eyebrow fade-up delay-1">
+      <div class="section-eyebrow-label">03 · Prioridade Média</div>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title fade-up delay-2">🏢 Real Estate — Fundos Imobiliários</h2>
+    <p class="section-desc fade-up delay-3">
+      O aporte em FIIs é distribuído entre os 11 fundos recomendados, respeitando os pesos estruturais da carteira.
+    </p>
+
+    <div class="asset-group open fade-up delay-4">
+      <div class="asset-group-header" onclick="toggle(this)">
+        <div class="asset-group-left">
+          <div class="asset-group-icon icon-fiis">🏢</div>
+          <div>
+            <div class="asset-group-name">FIIs — Carteira Recomendada</div>
+            <div class="asset-group-sub">11 fundos · Papel, Tijolo e Logística</div>
+          </div>
+        </div>
+        <div class="asset-group-right">
+          <div class="asset-group-total">R$ 10.581,30</div>
+          <div class="asset-group-chevron">▼</div>
+        </div>
+      </div>
+      <div class="asset-group-body">
+        <table class="asset-table">
+          <thead>
+            <tr>
+              <th>Fundo</th>
+              <th>Segmento</th>
+              <th>DY 12m</th>
+              <th class="right">Aporte</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="ticker-badge">CPTS11</span>
+                <div class="asset-name">Capitânia Securities II</div>
+                <div class="asset-type">FII de Papel</div>
+              </td>
+              <td><span class="onde-tag">FII de Papel</span></td>
+              <td><span style="font-size:12px; color:var(--green)">13,35%</span></td>
+              <td><div class="aporte-value">R$ 1.587,20</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">PSEC11</span>
+                <div class="asset-name">Pátria Securities</div>
+                <div class="asset-type">FII de Papel</div>
+              </td>
+              <td><span class="onde-tag">FII de Papel</span></td>
+              <td><span style="font-size:12px; color:var(--green)">13,23%</span></td>
+              <td><div class="aporte-value">R$ 1.058,13</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">TRXF11</span>
+                <div class="asset-name">TRX Real Estate</div>
+                <div class="asset-type">FII de Papel</div>
+              </td>
+              <td><span class="onde-tag">FII de Papel</span></td>
+              <td><span style="font-size:12px; color:var(--green)">12,93%</span></td>
+              <td><div class="aporte-value">R$ 1.058,13</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">XPCI11</span>
+                <div class="asset-name">XP Crédito Imobiliário</div>
+                <div class="asset-type">FII de Papel</div>
+              </td>
+              <td><span class="onde-tag">FII de Papel</span></td>
+              <td><span style="font-size:12px; color:var(--green)">13,12%</span></td>
+              <td><div class="aporte-value">R$ 1.058,13</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">RBRX11</span>
+                <div class="asset-name">Pátria Plus Multiestratégia</div>
+                <div class="asset-type">FOF · Diversificado</div>
+              </td>
+              <td><span class="onde-tag">FOF</span></td>
+              <td><span style="font-size:12px; color:var(--green)">12,51%</span></td>
+              <td><div class="aporte-value">R$ 881,78</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">VILG11</span>
+                <div class="asset-name">Vinci Logística</div>
+                <div class="asset-type">Logística · Preço máx. R$ 111,00</div>
+              </td>
+              <td><span class="onde-tag">FII de Tijolo</span></td>
+              <td><span style="font-size:12px; color:var(--green)">8,72%</span></td>
+              <td><div class="aporte-value">R$ 881,78</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">PVBI11</span>
+                <div class="asset-name">VBI Prime Properties</div>
+                <div class="asset-type">Lajes · Preço máx. R$ 110,00</div>
+              </td>
+              <td><span class="onde-tag">FII de Tijolo</span></td>
+              <td><span style="font-size:12px; color:var(--green)">7,11%</span></td>
+              <td><div class="aporte-value">R$ 705,77</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">BRCR11</span>
+                <div class="asset-name">BTG Corporate Office Fund</div>
+                <div class="asset-type">Lajes · Preço máx. R$ 85,00</div>
+              </td>
+              <td><span class="onde-tag">FII de Tijolo</span></td>
+              <td><span style="font-size:12px; color:var(--green)">10,64%</span></td>
+              <td><div class="aporte-value">R$ 705,77</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">RBVA11</span>
+                <div class="asset-name">Rio Bravo Renda Varejo</div>
+                <div class="asset-type">Varejo · Preço máx. R$ 10,45</div>
+              </td>
+              <td><span class="onde-tag">FII de Tijolo</span></td>
+              <td><span style="font-size:12px; color:var(--green)">11,11%</span></td>
+              <td><div class="aporte-value">R$ 705,77</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">XPML11</span>
+                <div class="asset-name">XP Malls</div>
+                <div class="asset-type">Shopping · Preço máx. R$ 115,00</div>
+              </td>
+              <td><span class="onde-tag">FII de Tijolo</span></td>
+              <td><span style="font-size:12px; color:var(--green)">10,15%</span></td>
+              <td><div class="aporte-value">R$ 705,77</div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ticker-badge">LVBI11</span>
+                <div class="asset-name">VBI Logístico</div>
+                <div class="asset-type">Logística · Preço máx. R$ 125,00</div>
+              </td>
+              <td><span class="onde-tag">FII de Tijolo</span></td>
+              <td><span style="font-size:12px; color:var(--green)">8,21%</span></td>
+              <td><div class="aporte-value">R$ 233,07</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-block">
+          <strong>💡 FIIs de Tijolo (VILG11, PVBI11, BRCR11, RBVA11, XPML11, LVBI11):</strong> Respeitar os preços máximos indicados em cada fundo antes de executar a compra.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAIXA -->
+  <section>
+    <div class="section-eyebrow fade-up delay-1">
+      <div class="section-eyebrow-label">04 · Complementar</div>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title fade-up delay-2">💰 Caixa — Renda Fixa</h2>
+    <p class="section-desc fade-up delay-3">
+      O aporte em Caixa é residual — a carteira já está bem posicionada nesta classe (70,44% atual vs. meta de 60%). 
+      O valor redirecionado aqui serve apenas para fechar o rebalanceamento com precisão.
+    </p>
+
+    <div class="asset-group open fade-up delay-4">
+      <div class="asset-group-header" onclick="toggle(this)">
+        <div class="asset-group-left">
+          <div class="asset-group-icon icon-caixa">💰</div>
+          <div>
+            <div class="asset-group-name">CDB com Liquidez Diária</div>
+            <div class="asset-group-sub">Daycoval Digital ou BTG Digital</div>
+          </div>
+        </div>
+        <div class="asset-group-right">
+          <div class="asset-group-total">R$ 1.047,15</div>
+          <div class="asset-group-chevron">▼</div>
+        </div>
+      </div>
+      <div class="asset-group-body">
+        <table class="asset-table">
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Rentabilidade</th>
+              <th>Liquidez</th>
+              <th class="right">Aporte</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="ticker-badge">CDB</span>
+                <div class="asset-name">CDB Daycoval ou BTG Pactual</div>
+                <div class="asset-type">Renda Fixa Pós · Liquidez Diária</div>
+              </td>
+              <td>
+                <div style="font-size:12px; color:var(--text)">Daycoval: 104% CDI</div>
+                <div style="font-size:11px; color:var(--muted)">BTG: 100–102% CDI</div>
+              </td>
+              <td><span class="onde-tag">D+0</span></td>
+              <td><div class="aporte-value">R$ 1.047,15</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-block">
+          <strong>💡 Onde aplicar:</strong> Daycoval Digital (acesso via app ou site) ou BTG Digital. Prefira o Daycoval pela rentabilidade superior (104% CDI). Valor coberto pelo FGC.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETO CARRO -->
+  <section>
+    <div class="section-eyebrow fade-up delay-1">
+      <div class="section-eyebrow-label">05 · Projeto Específico</div>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title fade-up delay-2">🚗 Projeto — Troca do Carro</h2>
+    <p class="section-desc fade-up delay-3">
+      Meta: R$ 150.000,00 até janeiro de 2027. Com este aporte o projeto fica praticamente completo, 
+      restando apenas R$ 16.970,42 para o objetivo final.
+    </p>
+
+    <div class="asset-group open fade-up delay-4">
+      <div class="asset-group-header" onclick="toggle(this)">
+        <div class="asset-group-left">
+          <div class="asset-group-icon icon-carro">🚗</div>
+          <div>
+            <div class="asset-group-name">Aporte no Projeto Troca do Carro</div>
+            <div class="asset-group-sub">Meta: jan/2027 · R$ 150.000,00</div>
+          </div>
+        </div>
+        <div class="asset-group-right">
+          <div class="asset-group-total">R$ 2.121,30</div>
+          <div class="asset-group-chevron">▼</div>
+        </div>
+      </div>
+      <div class="asset-group-body">
+        <table class="asset-table">
+          <thead>
+            <tr>
+              <th>Status do Projeto</th>
+              <th>Valor</th>
+              <th>Situação</th>
+              <th class="right">Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="asset-name">Meta Total</div></td>
+              <td><div style="font-family:'DM Mono',monospace; font-size:13px">R$ 150.000,00</div></td>
+              <td><span class="onde-tag">Jan/2027</span></td>
+              <td><div style="text-align:right; font-size:12px; color:var(--muted)">—</div></td>
+            </tr>
+            <tr>
+              <td><div class="asset-name">Já alocado</div></td>
+              <td><div style="font-family:'DM Mono',monospace; font-size:13px">R$ 130.908,28</div></td>
+              <td><span class="onde-tag">Investido</span></td>
+              <td><div style="text-align:right; font-size:12px; color:var(--green)">✓ Ok</div></td>
+            </tr>
+            <tr>
+              <td><div class="asset-name">Aporte deste mês</div></td>
+              <td><div style="font-family:'DM Mono',monospace; font-size:13px; color:var(--green)">+ R$ 2.121,30</div></td>
+              <td><span class="onde-tag">Agora</span></td>
+              <td><div class="aporte-value">R$ 2.121,30</div></td>
+            </tr>
+            <tr>
+              <td><div class="asset-name">Saldo restante</div></td>
+              <td><div style="font-family:'DM Mono',monospace; font-size:13px; color:var(--gold)">R$ 16.970,42</div></td>
+              <td><span class="onde-tag">Próximos aportes</span></td>
+              <td><div style="text-align:right; font-size:12px; color:var(--gold)">Em andamento</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-block">
+          <strong>📌 Instrução:</strong> Aportar R$ 2.121,30 nos mesmos ativos que já compõem o projeto (CDBs D+0 — Banco Agibank, C6 Consignado, C6, Sofisa e Trend Cash CIC). Manter liquidez diária para resgate em jan/2027.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOTAL FINAL -->
+  <section>
+    <div class="section-eyebrow fade-up delay-1">
+      <div class="section-eyebrow-label">Resumo</div>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title fade-up delay-2">Resumo do Aporte</h2>
+
+    <div class="alloc-visual fade-up delay-3">
+      <table class="asset-table" style="width:100%">
+        <thead>
+          <tr>
+            <th>Classe</th>
+            <th class="right">Valor Aportado</th>
+            <th class="right">% do Aporte</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="margin-right:8px">🌍</span><strong>Ativos Internacionais</strong></td>
+            <td><div class="aporte-value">R$ 34.232,56</div></td>
+            <td><div style="text-align:right"><span class="pct-badge">55,2%</span></div></td>
+          </tr>
+          <tr>
+            <td><span style="margin-right:8px">📈</span><strong>Ações e Negócios</strong></td>
+            <td><div class="aporte-value">R$ 14.017,69</div></td>
+            <td><div style="text-align:right"><span class="pct-badge">22,6%</span></div></td>
+          </tr>
+          <tr>
+            <td><span style="margin-right:8px">🏢</span><strong>Real Estate (FIIs)</strong></td>
+            <td><div class="aporte-value">R$ 10.581,30</div></td>
+            <td><div style="text-align:right"><span class="pct-badge">17,1%</span></div></td>
+          </tr>
+          <tr>
+            <td><span style="margin-right:8px">🚗</span><strong>Projeto Troca do Carro</strong></td>
+            <td><div class="aporte-value">R$ 2.121,30</div></td>
+            <td><div style="text-align:right"><span class="pct-badge">3,4%</span></div></td>
+          </tr>
+          <tr>
+            <td><span style="margin-right:8px">💰</span><strong>Caixa (Renda Fixa)</strong></td>
+            <td><div class="aporte-value">R$ 1.047,15</div></td>
+            <td><div style="text-align:right"><span class="pct-badge">1,7%</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="total-final fade-up delay-4">
+      <div class="total-final-label">Total do Aporte</div>
+      <div class="total-final-value">R$ 62.000,00</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:8px">100% alocado · Junho 2026</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Grão | Grupo Primo</div>
+    <div class="footer-line"></div>
+    <div class="footer-text">
+      Matheus Melo · Planejador Financeiro Pessoal<br>
+      Este documento é de uso exclusivo de Lucas &amp; Graziella e não deve ser compartilhado.<br>
+      As informações aqui contidas são baseadas na carteira recomendada vigente em junho/2026.
+    </div>
+  </footer>
+
+</div><!-- /main-content -->
+
+<script>
+function checkPw() {
+  const val = document.getElementById('pw-input').value;
+  if (val === 'lucas2026') {
+    document.getElementById('password-screen').style.display = 'none';
+    document.getElementById('main-content').style.display = 'block';
+  } else {
+    document.getElementById('pw-error').style.display = 'block';
+    document.getElementById('pw-input').value = '';
+    document.getElementById('pw-input').focus();
+  }
+}
+
+function toggle(header) {
+  const group = header.closest('.asset-group');
+  group.classList.toggle('open');
+}
+</script>
+</body>
+</html>
